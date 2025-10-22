@@ -2,10 +2,11 @@
 #include <vector>
 using namespace std;
 
-int kth_largest(vector<int> vals, int k) {
+int kth_largest(vector<int> values, int k) {
     priority_queue<int> q;
-
-    for (int v : vals) {
+        //by default priority queue is a max heap. so by pushing it to the queue, the largest element will be on the top. 
+        //and, then, popping k-1 elements with the highest priority aka the k-1th largest elements makes the kth largest to be on top.
+    for (int v : values) {
         q.push(v);
     }
 
@@ -13,5 +14,5 @@ int kth_largest(vector<int> vals, int k) {
         q.pop();
     }
 
-    return q.top();
+    return q.top(); 
 }
